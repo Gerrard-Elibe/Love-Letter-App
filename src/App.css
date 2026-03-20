@@ -1,0 +1,172 @@
+:root {
+  --primary: #ff4d6d;
+  --primary-dark: #c9184a;
+  --text-dark: #5e0b21;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Avenir', 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+  background: #fff0f3;
+}
+
+.dynamic-scene {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* --- Animated Background --- */
+.bg-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+  animation: move 20s infinite alternate;
+}
+
+.blob-1 {
+  width: 40vh; height: 40vh;
+  background: var(--primary);
+  top: -10%; left: -10%;
+}
+
+.blob-2 {
+  width: 50vh; height: 50vh;
+  background: #ffb3c1;
+  bottom: -15%; right: -10%;
+  animation-duration: 25s;
+}
+
+@keyframes move {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(50px, 50px) scale(1.1); }
+}
+
+/* --- The Glass Card --- */
+.magic-card {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: clamp(25px, 6vw, 45px);
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  z-index: 10;
+  position: relative;
+}
+
+.message-card {
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll-content {
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+
+.scroll-content::-webkit-scrollbar { width: 0px; } /* Clean look */
+
+/* --- Typography --- */
+.gradient-h1 {
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  margin-bottom: 25px;
+  background: linear-gradient(45deg, var(--primary-dark), #ff758c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.message-p {
+  font-family: 'Georgia', serif;
+  font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+  line-height: 1.7;
+  color: var(--text-dark);
+  white-space: pre-wrap;
+  font-style: italic;
+}
+
+.cursor {
+  margin-left: 8px;
+  font-size: 1.4rem;
+}
+
+/* --- Controls --- */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 18px;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 77, 109, 0.2);
+  font-size: 1.1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(255, 77, 109, 0.2);
+}
+
+.action-btn {
+  background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 18px;
+  border-radius: 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(201, 24, 74, 0.3);
+}
+
+.replay-btn {
+  margin-top: 15px;
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  align-self: center;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 480px) {
+  .magic-card {
+    padding: 25px 20px;
+    width: 95%;
+  }
+  .dynamic-scene {
+    padding: 10px;
+  }
+}
